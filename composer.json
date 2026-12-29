@@ -16,7 +16,7 @@
         "php": ">=5.3.3",
         "symfony/framework-bundle": "*",
         "doctrine/orm": "*",
-        "laminas/laminas-json": "*"
+        "ext-json": "*"
     },
     "autoload": {
         "psr-4": { "Tecnocreaciones\\Bundle\\ToolsBundle\\": "" }

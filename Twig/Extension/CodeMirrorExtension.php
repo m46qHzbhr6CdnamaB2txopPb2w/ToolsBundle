@@ -1,8 +1,6 @@
 <?php
 namespace Tecnocreaciones\Bundle\ToolsBundle\Twig\Extension;
 
-use Laminas\Json\Json;
-use Laminas\Json\Expr;
 use Assetic\AssetManager;
 use Assetic\Asset\FileAsset;
 use Twig\Extension\AbstractExtension;
@@ -35,12 +33,7 @@ class CodeMirrorExtension extends AbstractExtension
 
     public function parametersRender($paramters)
     {
-        $params = $paramters;
-        if (isset($paramters['mode'])) {
-            $params['mode'] = new Expr('"' . $paramters['mode'] . '"');
-        }
-      
-        $params = Json::encode($params, false, array('enableJsonExprFinder' => true));
+        $params = json_encode($paramters, JSON_UNESCAPED_SLASHES);
 
         $this->isFirstCall = false;
 

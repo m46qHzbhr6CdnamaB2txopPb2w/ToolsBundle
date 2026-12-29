@@ -1,8 +1,8 @@
 <?php
 namespace Tecnocreaciones\Bundle\ToolsBundle\Twig\Extension;
 
-use Zend\Json\Json;
-use Zend\Json\Expr;
+use Laminas\Json\Json;
+use Laminas\Json\Expr;
 use Assetic\AssetManager;
 use Assetic\Asset\FileAsset;
 use Twig\Extension\AbstractExtension;

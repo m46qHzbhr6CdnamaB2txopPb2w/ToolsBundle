@@ -6,6 +6,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Tecnoready\Common\Service\ObjectManager\ObjectDataManager;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Form\FormInterface;
 
 /**
  * Base de controladores del manager
@@ -19,6 +20,8 @@ abstract class ManagerController extends AbstractController
      * @var array
      */
     protected $config;
+
+    protected $formFactory;
     
     /**
      * Obtiene y configura desde el request el ObjectDataManager
@@ -47,5 +50,15 @@ abstract class ManagerController extends AbstractController
     protected function toReturnUrl()
     {
         return $this->redirect($this->config["returnUrl"]);
+    }
+
+    protected function createForm(string $type, mixed $data = null, array $options = []): FormInterface
+    {
+        return $this->formFactory->create($type, $data, $options);
+    }
+
+    public function setFormFactory($formFactory)
+    {
+        $this->formFactory = $formFactory;
     }
 }

@@ -5,6 +5,8 @@ services:
         arguments: ["@request_stack","%tecnocreaciones_tools.service.tabs%"]
         calls:
             - [ setContainer, ['@service_container']  ]
+            - [ setFormFactory, ['@form.factory']  ]
+            - [ setTwig, ['@twig']  ]
     tecnoready.document_manager_disk_adapter:
         class: Tecnoready\Common\Service\ObjectManager\DocumentManager\Adapter\DiskAdapter
         arguments:
@@ -45,6 +47,7 @@ services:
         class: Tecnocreaciones\Bundle\ToolsBundle\Controller\ObjectManager\ExporterController
         calls:
             - [ setContainer, ['@service_container']  ]
+            - [ setFormFactory, ['@form.factory']  ]
     tecnocreaciones.tools_bundle.controller_note_manager:
         public: true
         class: Tecnocreaciones\Bundle\ToolsBundle\Controller\ObjectManager\NoteManagerController

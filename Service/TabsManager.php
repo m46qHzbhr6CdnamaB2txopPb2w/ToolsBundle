@@ -16,10 +16,9 @@ use Tecnoready\Common\Service\ObjectManager\ConfigureInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\HttpFoundation\Response;
 use Tecnoready\Common\Util\StringUtil;
-// use Knp\Component\Pager\PaginatorInterface;
-// use Tecnocreaciones\Bundle\ToolsBundle\Model\Paginator\Paginator;
-use Pagerfanta\Pagerfanta as Paginator;
-use Pagerfanta\Doctrine\ORM\QueryAdapter;
+use Twig\Environment;
+use Symfony\Component\Form\FormFactoryInterface;
+use Symfony\Contracts\Service\Attribute\Required;
 
 /**
  * Manejador de tabs
@@ -64,6 +63,18 @@ class TabsManager implements ConfigureInterface
      * @var PaginatorInterface
      */
     private $paginator;
+
+    /**
+     * Twig Environment
+     * @var  Environment
+     */
+    private $twig;
+
+    /**
+     * Form Factory
+     * @var FormFactoryInterface
+     */
+    private $formFactory;
 
     public function __construct(RequestStack $requestStack, array $options)
     {
@@ -308,7 +319,7 @@ class TabsManager implements ConfigureInterface
 
         $form = $this->createForm(ExporterType::class, $choices);
         $this->parametersToView["parameters_to_route"]["_conf"]["folder"] = "generated";
-        return $this->container->get('twig')->render($this->options["exporter"]["template"],
+        return $this->twig->render($this->options["exporter"]["template"],
                         [
                             'chain' => $chain,
                             'entity' => $entity,
@@ -331,7 +342,7 @@ class TabsManager implements ConfigureInterface
         $chain = $this->getObjectDataManager()->exporter()->resolveChainModel();
         $form = $this->createForm(UploadType::class);
         $this->parametersToView["parameters_to_route"]["_conf"]["folder"] = "uploaded";
-        return $this->container->get('twig')->render($this->options["exporter"]["template_upload"],
+        return $this->twig->render($this->options["exporter"]["template_upload"],
                         [
                             'chain' => $chain,
                             'entity' => $entity,
@@ -401,7 +412,7 @@ class TabsManager implements ConfigureInterface
 //        die;
 
         $template = $this->tab->getTemplate($this->tab->getOption("default_template"));
-        $view = $this->container->get("twig")->render($template, $parameters);
+        $view = $this->twig->render($template, $parameters);
         return new Response($view);
     }
 
@@ -438,7 +449,7 @@ class TabsManager implements ConfigureInterface
      */
     protected function createForm($type, $data = null, array $options = array())
     {
-        return $this->container->get('form.factory')->create($type, $data, $options);
+        return $this->formFactory->create($type, $data, $options);
     }
 
     /**
@@ -457,5 +468,27 @@ class TabsManager implements ConfigureInterface
     protected function generateUrl($route, $parameters = array(), $referenceType = UrlGeneratorInterface::ABSOLUTE_PATH)
     {
         return $this->container->get('router')->generate($route, $parameters, $referenceType);
+    }
+
+    /**
+     * Summary of setTwig
+     * @param Environment $twig
+     * @required
+     */
+    #[Required]
+    public function setTwig(Environment $twig)
+    {
+        $this->twig = $twig;
+    }
+
+    /**
+     * Summary of setFormFactory
+     * @param FormFactoryInterface $formFactory
+     * @required
+     */
+    #[Required]
+    public function setFormFactory(FormFactoryInterface $formFactory)
+    {
+        $this->formFactory = $formFactory;
     }
 }

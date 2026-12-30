@@ -17,6 +17,7 @@ use Tecnoready\Common\Service\Block\WidgetManager;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 use Twig\TwigFilter;
+use Twig\Environment;
 
 /**
  * Funciones para construir breadcumb y page title con twig
@@ -38,6 +39,11 @@ class UtilsExtension extends AbstractExtension implements ContainerAwareInterfac
      * @var ImageManager
      */
     private $imageManager;
+
+    public function __construct(
+        private Environment $twig
+    )
+    {}
 
     public function getName() 
     {
@@ -298,7 +304,7 @@ class UtilsExtension extends AbstractExtension implements ContainerAwareInterfac
     public function renderTabs(\Tecnoready\Common\Model\Tab\Tab $tab,array $parameters = []) 
     {
         $parameters["tab"] = $tab;
-        return $this->container->get('twig')->render($this->config["tabs"]["template"], 
+        return $this->twig->render($this->config["tabs"]["template"], 
             $parameters
         );
     }
